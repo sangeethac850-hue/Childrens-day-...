@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nehru Flower Rain</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    #gameContainer {
+      position: relative;
+      width: 300px;
+      height: 400px;
+      text-align: center;
+    }
+
+    #nehru {
+      width: 200px;
+      border-radius: 50%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 25px;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { top: -30px; opacity: 1; }
+      100% { top: 350px; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="gameContainer">
+    <img id="nehru" src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Jawaharlal_Nehru_1949.jpg" alt="Jawaharlal Nehru">
+  </div>
+
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const gameContainer = document.getElementById('gameContainer');
+
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+
+      // Random flower emoji and color
+      const flowerEmojis = ['🌸','🌺','🌼','🌻','💐'];
+      const colors = ['#ff69b4','#ff4500','#ffd700','#00ff7f','#ff1493'];
+      flower.textContent = flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+      flower.style.color = colors[Math.floor(Math.random()*colors.length)];
+
+      // Random horizontal position
+      flower.style.left = Math.random() * 260 + 'px';
+      gameContainer.appendChild(flower);
+
+      // Remove after animation
+      flower.addEventListener('animationend', () => {
+        flower.remove();
+      });
+    }
+
+    // Create flowers continuously
+    setInterval(createFlower, 300);
+  </script>
+
+</body>
+</html>
